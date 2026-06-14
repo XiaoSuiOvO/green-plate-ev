@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080' viewBox='0 0 1920 1080'>
+  <defs>
+    <pattern id='gridLarge' width='200' height='200' patternUnits='userSpaceOnUse'>
+      <circle cx='100' cy='100' r='1.5' fill='#87e169' opacity='0.08'/>
+      <line x1='0' y1='100' x2='1920' y2='100' stroke='#87e169' stroke-width='0.4' opacity='0.03'/>
+      <line x1='100' y1='0' x2='100' y2='1080' stroke='#87e169' stroke-width='0.4' opacity='0.03'/>
+    </pattern>
+    <pattern id='gridSmall' width='50' height='50' patternUnits='userSpaceOnUse'>
+      <circle cx='25' cy='25' r='0.6' fill='#87e169' opacity='0.06'/>
+    </pattern>
+    <radialGradient id='fade' cx='50%' cy='50%' r='55%'>
+      <stop offset='40%' stop-color='#0a1628' stop-opacity='0'/>
+      <stop offset='100%' stop-color='#0a1628' stop-opacity='1'/>
+    </radialGradient>
+  </defs>
+  <rect width='1920' height='1080' fill='#0a1628'/>
+  <rect width='1920' height='1080' fill='url(#gridLarge)'/>
+  <rect width='1920' height='1080' fill='url(#gridSmall)'/>
+  <rect width='1920' height='1080' fill='url(#fade)'/>
+</svg>
