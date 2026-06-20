@@ -1393,8 +1393,10 @@ function darkChartOpts() {
       },
       {
         name: '插混/增程获绿牌', type: 'bar',
-        data: phev.map(function(v){ return v; }),
-        itemStyle: { color: function(p){ return p.value===1 ? COLORS.yellow : COLORS.redLight; }, borderRadius: [6,6,0,0] },
+        data: phev.map(function(v){
+          return { value: v, itemStyle: { color: v===1 ? COLORS.yellow : COLORS.redLight } };
+        }),
+        itemStyle: { color: COLORS.yellow, borderRadius: [6,6,0,0] },
         barWidth: '22%'
       },
       {
