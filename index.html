@@ -513,6 +513,10 @@ body::after{
   .calc-result{grid-template-columns:1fr;gap:1rem}
   .calc-result-main .big-emission{font-size:2.5rem}
   .calc-row{grid-template-columns:1fr}
+  .calc-group select{width:100%;max-width:100%;font-size:.8rem;padding:.6rem .8rem;word-break:break-word}
+  .calc-group label{font-size:.75rem;word-break:break-word}
+  .calc-range-labels{font-size:.6rem;flex-wrap:wrap;gap:.2rem}
+  .calc-range-labels span{white-space:nowrap}
   .breakeven-container{padding:1.2rem}
   .breakeven-result{flex-direction:column;gap:1rem}
   .breakeven-mileage .km-num{font-size:2.2rem}
@@ -661,6 +665,9 @@ body::after{
   .chart-container{height:240px}
   .chart-container.tall{height:300px}
   .chart-container.short{height:200px}
+  .calc-group select{font-size:.72rem;padding:.5rem .6rem}
+  .calc-range-labels{font-size:.55rem;gap:.1rem}
+  .calc-result-main .big-emission{font-size:2rem}
 }
 
 /* ===== iOS Safari Fixes ===== */
@@ -1419,26 +1426,32 @@ function darkChartOpts() {
 (function(){
   var dom = document.getElementById('chart-bev-phev');
   var chart = echarts.init(dom);
+  var isMobile = dom.clientWidth < 600;
+
   var option = {
     tooltip: { trigger: 'item', formatter: '{b}: {c}万辆 ({d}%)' },
     legend: {
-      orient: 'vertical', right: '10%', top: 'center',
-      textStyle: { color: 'rgba(255,255,255,.7)', fontSize: 14 }
+      orient: isMobile ? 'horizontal' : 'vertical',
+      right: isMobile ? 'auto' : '10%',
+      top: isMobile ? 'bottom' : 'center',
+      left: isMobile ? 'center' : 'auto',
+      bottom: isMobile ? 0 : 'auto',
+      textStyle: { color: 'rgba(255,255,255,.7)', fontSize: isMobile ? 11 : 14 }
     },
     series: [{
       type: 'pie',
-      radius: ['55%', '78%'],
-      center: ['38%', '50%'],
+      radius: isMobile ? ['50%', '70%'] : ['55%', '78%'],
+      center: isMobile ? ['50%', '42%'] : ['38%', '50%'],
       itemStyle: { borderRadius: 10, borderColor: COLORS.bgDark, borderWidth: 4 },
       label: {
         show: true,
         formatter: '{b}\n{d}%',
         color: 'rgba(255,255,255,.8)',
-        fontSize: 13,
-        lineHeight: 20
+        fontSize: isMobile ? 10 : 13,
+        lineHeight: isMobile ? 14 : 20
       },
       emphasis: {
-        label: { fontSize: 18, fontWeight: 'bold' },
+        label: { fontSize: isMobile ? 14 : 18, fontWeight: 'bold' },
         scaleSize: 12
       },
       data: [
@@ -1448,12 +1461,34 @@ function darkChartOpts() {
     }]
   };
   chart.setOption(option);
-  window.addEventListener('resize', function(){ chart.resize(); });
+  window.addEventListener('resize', function(){
+    chart.resize();
+    var mobile = dom.clientWidth < 600;
+    chart.setOption({
+      legend: {
+        orient: mobile ? 'horizontal' : 'vertical',
+        right: mobile ? 'auto' : '10%',
+        top: mobile ? 'bottom' : 'center',
+        left: mobile ? 'center' : 'auto',
+        bottom: mobile ? 0 : 'auto',
+        textStyle: { fontSize: mobile ? 11 : 14 }
+      },
+      series: [{
+        radius: mobile ? ['50%', '70%'] : ['55%', '78%'],
+        center: mobile ? ['50%', '42%'] : ['38%', '50%'],
+        label: { fontSize: mobile ? 10 : 13, lineHeight: mobile ? 14 : 20 },
+        emphasis: { label: { fontSize: mobile ? 14 : 18 } }
+      }]
+    });
+  });
 
   // Add annotation
   var addNote = function(){
     var note = document.createElement('div');
-    note.style.cssText = 'position:absolute;top:40%;left:55%;color:rgba(255,255,255,.5);font-size:.8rem;text-align:center;pointer-events:none';
+    var mobile = dom.clientWidth < 600;
+    note.style.cssText = mobile
+      ? 'position:absolute;top:30%;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:.7rem;text-align:center;pointer-events:none;width:100%'
+      : 'position:absolute;top:40%;left:55%;color:rgba(255,255,255,.5);font-size:.8rem;text-align:center;pointer-events:none';
     note.innerHTML = '每3辆绿牌车中<br>近<strong style="color:#f0c060;font-size:1.1rem">1辆</strong>背着油箱';
     dom.style.position = 'relative';
     dom.appendChild(note);
@@ -1468,6 +1503,7 @@ function darkChartOpts() {
   var cities = ['全国','北京','上海','深圳','广州','成都','青岛'];
   var bevData = [3022,589,515,421,310,278,49.42];
   var phevData = [1375,32,267,177,165,134,2.6];
+  var isMobile = dom.clientWidth < 600;
 
   var option = {
     tooltip: {
@@ -1487,10 +1523,10 @@ function darkChartOpts() {
       bottom: 0,
       textStyle: { color: 'rgba(255,255,255,.7)', fontSize: 12 }
     },
-    grid: { left: '3%', right: '4%', bottom: '15%', top: '8%', containLabel: true },
+    grid: { left: '3%', right: '4%', bottom: isMobile ? '20%' : '15%', top: isMobile ? '15%' : '8%', containLabel: true },
     xAxis: {
       type: 'category', data: cities,
-      axisLabel: { color: 'rgba(255,255,255,.7)', fontSize: 13 },
+      axisLabel: { color: 'rgba(255,255,255,.7)', fontSize: isMobile ? 10 : 13 },
       axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } }
     },
     yAxis: {
@@ -1520,25 +1556,38 @@ function darkChartOpts() {
             return p.value > 100 ? pct + '%' : '';
           },
           color: 'rgba(0,0,0,.7)',
-          fontSize: 11,
+          fontSize: isMobile ? 9 : 11,
           fontWeight: 700
         }
       }
     ]
   };
   chart.setOption(option);
-  window.addEventListener('resize', function(){ chart.resize(); });
+  window.addEventListener('resize', function(){
+    chart.resize();
+    var m = dom.clientWidth < 600;
+    chart.setOption({
+      grid: { bottom: m ? '20%' : '15%', top: m ? '15%' : '8%' },
+      xAxis: { axisLabel: { fontSize: m ? 10 : 13 } },
+      series: [{}, { label: { fontSize: m ? 9 : 11 } }]
+    });
+  });
 
   // Mark Beijing & Shanghai special policies
   var addCityNotes = function() {
+    var m = dom.clientWidth < 600;
     // Beijing note
     var bj = document.createElement('div');
-    bj.style.cssText = 'position:absolute;top:20px;left:14%;color:#f08070;font-size:.7rem;pointer-events:none;text-align:center';
-    bj.innerHTML = '北京：插混按燃油车管理';
+    bj.style.cssText = m
+      ? 'position:absolute;top:2px;left:14%;color:#f08070;font-size:.55rem;pointer-events:none;text-align:center;line-height:1.2'
+      : 'position:absolute;top:20px;left:14%;color:#f08070;font-size:.7rem;pointer-events:none;text-align:center';
+    bj.innerHTML = m ? '北京<br>插混=燃油车' : '北京：插混按燃油车管理';
     // Shanghai note
     var sh = document.createElement('div');
-    sh.style.cssText = 'position:absolute;top:20px;left:28%;color:#f0c060;font-size:.7rem;pointer-events:none;text-align:center';
-    sh.innerHTML = '上海：已停发插混绿牌';
+    sh.style.cssText = m
+      ? 'position:absolute;top:2px;left:28%;color:#f0c060;font-size:.55rem;pointer-events:none;text-align:center;line-height:1.2'
+      : 'position:absolute;top:20px;left:30%;color:#f0c060;font-size:.7rem;pointer-events:none;text-align:center';
+    sh.innerHTML = m ? '上海<br>已停发绿牌' : '上海：已停发插混绿牌';
     dom.style.position = 'relative';
     dom.appendChild(bj);
     dom.appendChild(sh);
@@ -1841,18 +1890,21 @@ function darkChartOpts() {
       {
         name: '官方UF假设', type: 'bar',
         data: [{value:0.84, itemStyle:{color:COLORS.gray, borderRadius:[6,6,0,0]}}, {value:1, itemStyle:{color:COLORS.gray, borderRadius:[6,6,0,0]}}],
+        itemStyle: { color: COLORS.gray },
         barWidth: '18%',
         label: { show: true, position: 'top', formatter: function(p){ return p.dataIndex===0?'84%':'1x'; }, color: COLORS.gray, fontSize: 11 }
       },
       {
         name: '实际（无桩用户）', type: 'bar',
         data: [{value:0.27, itemStyle:{color:COLORS.red, borderRadius:[6,6,0,0]}}, {value:4.9, itemStyle:{color:COLORS.red, borderRadius:[6,6,0,0]}}],
+        itemStyle: { color: COLORS.red },
         barWidth: '18%',
         label: { show: true, position: 'top', formatter: function(p){ return p.dataIndex===0?'27%':'4.9x'; }, color: COLORS.red, fontSize: 11, fontWeight: 700 }
       },
       {
         name: '实际（全国均值）', type: 'bar',
         data: [{value:0.53, itemStyle:{color:COLORS.yellow, borderRadius:[6,6,0,0]}}, {value:3.5, itemStyle:{color:COLORS.yellow, borderRadius:[6,6,0,0]}}],
+        itemStyle: { color: COLORS.yellow },
         barWidth: '18%',
         label: { show: true, position: 'top', formatter: function(p){ return p.dataIndex===0?'53%':'~3.5x'; }, color: COLORS.yellow, fontSize: 11, fontWeight: 700 }
       }
@@ -1918,13 +1970,26 @@ function darkChartOpts() {
 (function(){
   var dom = document.getElementById('chart-rights-emission');
   var chart = echarts.init(dom);
+  var isMobile = dom.clientWidth < 600;
+
+  // Data with label positions to avoid overlap
+  var scatterData = [
+    { name:'理想L7 亏电·绿牌', value:[195, '不限行\n（绿牌）'], itemStyle:{color:COLORS.red}, labelPos:'top' },
+    { name:'宋PLUS DM-i 亏电·绿牌', value:[181, '不限行\n（绿牌）'], itemStyle:{color:COLORS.red}, labelPos:'right' },
+    { name:'插混行业均值 亏电·绿牌', value:[179, '不限行\n（绿牌）'], itemStyle:{color:COLORS.orange}, labelPos:'bottom' },
+    { name:'插混 正常充电·绿牌', value:[120, '不限行\n（绿牌）'], itemStyle:{color:COLORS.yellow}, labelPos:'top' },
+    { name:'纯电 全国均值·绿牌', value:[85, '不限行\n（绿牌）'], itemStyle:{color:COLORS.green}, labelPos:'right' },
+    { name:'燃油车行业均值·蓝牌', value:[142, '限行\n（蓝牌）'], itemStyle:{color:COLORS.blueLight}, labelPos:'right' },
+    { name:'RAV4双擎 HEV·蓝牌', value:[102, '限行\n（蓝牌）'], itemStyle:{color:COLORS.blue}, labelPos:'right' },
+    { name:'卡罗拉双擎 HEV·蓝牌', value:[89, '限行\n（蓝牌）'], itemStyle:{color:COLORS.blue}, labelPos:'bottom' },
+  ];
 
   var option = {
     tooltip: {
       trigger: 'item',
       formatter: function(p){ return '<b>' + p.name.replace(/\n/g,' ') + '</b><br/>CO₂排放: <b>' + p.value[0] + 'g/km</b><br/>路权: <b>' + p.value[1] + '</b>'; }
     },
-    grid: { left: '12%', right: dom.clientWidth < 500 ? '20%' : '8%', bottom: '8%', top: '8%', containLabel: true },
+    grid: { left: '12%', right: dom.clientWidth < 500 ? '22%' : '16%', bottom: '8%', top: '8%', containLabel: true },
     xAxis: {
       type: 'value', name: '百公里CO₂排放 (g)',
       min: 60, max: 220,
@@ -1942,24 +2007,21 @@ function darkChartOpts() {
     series: [{
       type: 'scatter',
       symbolSize: function(val){ return Math.max(16, Math.sqrt(val[0]) * 1.8); },
-      data: [
-        { name:'理想L7 亏电·绿牌', value:[195, '不限行\n（绿牌）'], itemStyle:{color:COLORS.red} },
-        { name:'宋PLUS DM-i 亏电·绿牌', value:[181, '不限行\n（绿牌）'], itemStyle:{color:COLORS.red} },
-        { name:'插混行业均值 亏电·绿牌', value:[179, '不限行\n（绿牌）'], itemStyle:{color:COLORS.orange} },
-        { name:'插混 正常充电·绿牌', value:[120, '不限行\n（绿牌）'], itemStyle:{color:COLORS.yellow} },
-        { name:'纯电 全国均值·绿牌', value:[85, '不限行\n（绿牌）'], itemStyle:{color:COLORS.green} },
-        { name:'燃油车行业均值·蓝牌', value:[142, '限行\n（蓝牌）'], itemStyle:{color:COLORS.blueLight} },
-        { name:'RAV4双擎 HEV·蓝牌', value:[102, '限行\n（蓝牌）'], itemStyle:{color:COLORS.blue} },
-        { name:'卡罗拉双擎 HEV·蓝牌', value:[89, '限行\n（蓝牌）'], itemStyle:{color:COLORS.blue} },
-      ],
-      label: {
-        show: true,
-        formatter: function(p){ return p.name; },
-        position: 'right',
-        color: 'rgba(255,255,255,.75)',
-        fontSize: dom.clientWidth < 500 ? 8 : 10,
-        distance: 6
-      },
+      data: scatterData.map(function(d){
+        return {
+          name: d.name,
+          value: d.value,
+          itemStyle: d.itemStyle,
+          label: {
+            show: true,
+            position: d.labelPos,
+            distance: 8,
+            formatter: function(p){ return p.name; },
+            color: 'rgba(255,255,255,.75)',
+            fontSize: isMobile ? 8 : 10
+          }
+        };
+      }),
       emphasis: {
         scale: 1.5,
         label: { fontSize: 13, fontWeight: 'bold' }
@@ -1969,9 +2031,9 @@ function darkChartOpts() {
   chart.setOption(option);
   window.addEventListener('resize', function(){
     chart.resize();
+    var m = dom.clientWidth < 600;
     chart.setOption({
-      grid: { right: dom.clientWidth < 500 ? '20%' : '8%' },
-      series: [{ label: { fontSize: dom.clientWidth < 500 ? 8 : 10 } }]
+      grid: { right: m ? '22%' : '16%' }
     });
   });
 })();
