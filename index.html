@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -19,6 +20,7 @@
   --warn:#d4a853;--warn-muted:rgba(212,168,83,.15);
   --danger:#d4736a;--danger-muted:rgba(212,115,106,.12);
   --radius-sm:6px;--radius:12px;--radius-lg:18px;
+  --space-xs:.5rem;--space-sm:.8rem;--space-md:1.2rem;--space-lg:1.6rem;--space-xl:2rem;--space-2xl:2.5rem;
 }
 
 /* ===== Reset & Base ===== */
@@ -43,126 +45,127 @@ body::before{
 .grain-overlay{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;background:transparent;mix-blend-mode:overlay}
 
 /* ===== Typography ===== */
-.title-hero{font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--text-primary)}
+.title-hero{font-size:clamp(2rem,5.5vw,2.6rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--text-primary);margin-bottom:var(--space-lg)}
 .title-hero .accent{color:var(--accent)}
-.title-section{font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:700;line-height:1.35;margin-bottom:1.25rem;color:var(--text-primary)}
-.text-body{font-size:1rem;line-height:1.85;color:var(--text-secondary);overflow-wrap:break-word;word-break:break-word;margin-left:auto;margin-right:auto}
+.title-section{font-size:clamp(1.5rem,3.2vw,1.9rem);font-weight:700;line-height:1.35;margin-bottom:var(--space-xl);color:var(--text-primary)}
+.text-body{font-size:1rem;line-height:1.75;color:var(--text-secondary);overflow-wrap:break-word;word-break:break-word;margin-left:auto;margin-right:auto;margin-bottom:3rem}
 .text-small{font-size:.82rem;color:var(--text-muted)}
 .text-accent{color:var(--accent);font-weight:600}
 .text-warn{color:var(--warn);font-weight:600}
 .text-danger{color:var(--danger);font-weight:600}
-.chart-source{font-size:.72rem;color:var(--text-muted);margin-top:.6rem;line-height:1.6;padding-top:.5rem;border-top:1px solid var(--border);text-align:left}
+.chart-source{font-size:.72rem;color:var(--text-muted);margin-top:var(--space-sm);line-height:1.6;padding-top:var(--space-sm);border-top:1px solid var(--border);text-align:left}
 .chart-source a{color:var(--accent);text-decoration:none}
 
 /* ===== Layout ===== */
-.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 2rem;position:relative}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--space-2xl) var(--space-xl);position:relative}
+.screen.reduce-top-padding{padding-top:0.2em}
 .screen-inner{max-width:960px;width:100%;z-index:2;position:relative;text-align:center}
 
 /* ===== Hero ===== */
 #s1{min-height:100vh}
-.hero-container{text-align:center;position:relative}
-.hero-badge{display:inline-block;font-size:.78rem;color:var(--accent);border:1px solid var(--accent-muted);padding:.35rem 1.2rem;border-radius:100px;margin-bottom:2rem;letter-spacing:.04em}
-.hero-subtitle{font-size:1.1rem;color:var(--text-muted);max-width:640px;margin:1.2rem auto 2.5rem;line-height:1.75}
-.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
-.hero-stat{text-align:center;padding:1.5rem 1.8rem;min-width:140px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);transition:border-color .3s}
+.hero-container{text-align:center;position:relative;padding-bottom:var(--space-2xl)}
+.hero-badge{display:inline-block;font-size:.78rem;color:var(--accent);border:1px solid var(--accent-muted);padding:.35rem 1.2rem;border-radius:100px;margin-bottom:var(--space-xl);letter-spacing:.04em}
+.hero-subtitle{font-size:1.1rem;color:var(--text-muted);max-width:640px;margin:var(--space-lg) auto var(--space-2xl);line-height:4}
+.hero-stats{display:flex;gap:var(--space-xl);justify-content:center;flex-wrap:wrap;margin-top:var(--space-xl)}
+.hero-stat{text-align:center;padding:var(--space-lg) var(--space-xl);min-width:140px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);transition:border-color .3s}
 .hero-stat:hover{border-color:var(--border-hover)}
 .hero-stat-num{font-size:2.2rem;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums;font-family:"SF Mono","JetBrains Mono",monospace}
 .hero-stat-num.warn{color:var(--warn)}
 .hero-stat-num.danger{color:var(--danger)}
-.hero-stat-label{font-size:.78rem;color:var(--text-muted);margin-top:.4rem}
+.hero-stat-label{font-size:.78rem;color:var(--text-muted);margin-top:var(--space-xs)}
 
 /* ===== Scroll Hint ===== */
-.scroll-hint{margin-top:3rem;text-align:center;color:var(--text-muted);font-size:.8rem;user-select:none;pointer-events:none;animation:scrollPulse 2.5s ease-in-out infinite}
+.scroll-hint{margin-top:var(--space-2xl);text-align:center;color:var(--text-muted);font-size:.8rem;user-select:none;pointer-events:none;animation:scrollPulse 2.5s ease-in-out infinite}
 @keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:.7}}
 
 /* ===== Section Number ===== */
-.section-num{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--accent);margin-bottom:.75rem;text-transform:uppercase}
+.section-num{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--accent);margin-bottom:var(--space-lg);text-transform:uppercase}
 
 /* ===== Divider ===== */
-.section-divider{width:40px;height:2px;background:var(--accent);opacity:.4;margin:0 auto 1.25rem;border-radius:1px}
+.section-divider{width:40px;height:2px;background:var(--accent);opacity:.4;margin:0 auto var(--space-lg);border-radius:1px}
 
 /* ===== Chart Box ===== */
-.chart-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin:1.5rem 0;transition:border-color .3s}
+.chart-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-xl);margin:var(--space-xl) 0;transition:border-color .3s}
 .chart-box:hover{border-color:var(--border-hover)}
-.chart-box h3{font-size:.95rem;color:var(--text-primary);margin-bottom:1rem;font-weight:600;line-height:1.5}
+.chart-box h3{font-size:.95rem;color:var(--text-primary);margin-bottom:var(--space-lg);font-weight:600;line-height:1.5}
 .chart-container{width:100%;height:380px}
 .chart-container.tall{height:480px}
 .chart-container.short{height:280px}
 
 /* ===== Cards ===== */
-.card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:2rem 0}
-.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:border-color .3s;text-align:left}
+.card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-md);margin:var(--space-xl) 0}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-xl);transition:border-color .3s;text-align:left}
 .card:hover{border-color:var(--border-hover)}
-.card-icon{font-size:1.6rem;margin-bottom:.6rem;display:block}
-.card h3{font-size:1rem;font-weight:600;margin-bottom:.5rem;color:var(--text-primary)}
+.card-icon{font-size:1.6rem;margin-bottom:var(--space-md);display:block}
+.card h3{font-size:1rem;font-weight:600;margin-bottom:var(--space-sm);color:var(--text-primary)}
 .card p{font-size:.88rem;color:var(--text-secondary);line-height:1.6}
 .card .num{font-size:1.8rem;font-weight:800;color:var(--accent);font-family:"SF Mono","JetBrains Mono",monospace}
 .card .num.warn{color:var(--danger)}
 .card .num.amber{color:var(--warn)}
 
 /* ===== Highlight Box ===== */
-.highlight-box{background:var(--bg-elevated);border:1px solid rgba(76,175,147,.15);border-radius:var(--radius-lg);padding:1.5rem 1.8rem;margin:2rem 0;text-align:left}
+.highlight-box{background:var(--bg-elevated);border:1px solid rgba(76,175,147,.15);border-radius:var(--radius-lg);padding:var(--space-xl);margin:var(--space-xl) 0;text-align:left}
 .highlight-box.warn{background:var(--warn-muted);border-color:rgba(212,168,83,.2)}
 .highlight-box.danger{background:var(--danger-muted);border-color:rgba(212,115,106,.2)}
-.highlight-box h3{font-size:1.05rem;font-weight:600;margin-bottom:.6rem}
+.highlight-box h3{font-size:1.05rem;font-weight:600;margin-bottom:var(--space-md)}
 .highlight-box p{color:var(--text-secondary);font-size:.92rem;line-height:1.75}
 
 /* ===== Policy Cards ===== */
-.policy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:2rem 0}
-.policy-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:border-color .3s;text-align:left}
+.policy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-md);margin:var(--space-xl) 0}
+.policy-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-xl);transition:border-color .3s;text-align:left}
 .policy-card:hover{border-color:var(--border-hover)}
-.policy-card h4{font-size:.95rem;font-weight:600;color:var(--accent);margin-bottom:.5rem}
+.policy-card h4{font-size:.95rem;font-weight:600;color:var(--accent);margin-bottom:var(--space-sm)}
 .policy-card p{font-size:.88rem;color:var(--text-secondary);line-height:1.6}
 
 /* ===== Table ===== */
-.data-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.85rem;border-radius:var(--radius);overflow:hidden}
-.data-table th{background:var(--accent-muted);color:var(--accent);padding:.7rem 1rem;text-align:left;font-weight:600;font-size:.75rem;letter-spacing:.04em}
-.data-table td{padding:.7rem 1rem;border-bottom:1px solid var(--border);color:var(--text-secondary)}
+.data-table{width:100%;border-collapse:collapse;margin:var(--space-xl) 0;font-size:.85rem;border-radius:var(--radius);overflow:hidden}
+.data-table th{background:var(--accent-muted);color:var(--accent);padding:var(--space-md) var(--space-lg);text-align:left;font-weight:600;font-size:.75rem;letter-spacing:.04em}
+.data-table td{padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--border);color:var(--text-secondary)}
 .data-table tr:hover td{background:rgba(255,255,255,.02)}
 .data-table .num{font-family:"SF Mono","JetBrains Mono",monospace;font-weight:600}
 
 /* ===== Tags ===== */
-.tag{display:inline-block;padding:.2rem .7rem;border-radius:100px;font-size:.68rem;margin:.1rem .2rem;font-weight:500}
+.tag{display:inline-block;padding:.2rem .7rem;border-radius:100px;font-size:.68rem;margin:var(--space-xs) var(--space-sm);font-weight:500}
 .tag-green{background:var(--accent-muted);color:var(--accent)}
 .tag-yellow{background:var(--warn-muted);color:var(--warn)}
 .tag-red{background:var(--danger-muted);color:var(--danger)}
 
 /* ===== Quote ===== */
-.quote-block{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.5rem;margin:.5rem 0;text-align:left}
+.quote-block{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-lg);margin:var(--space-sm) 0;text-align:left}
 .quote-block p{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
-.quote-block .author{font-size:.75rem;color:var(--text-muted);margin-top:.4rem}
+.quote-block .author{font-size:.75rem;color:var(--text-muted);margin-top:var(--space-sm)}
 
 /* ===== Calculator ===== */
-.calc-container{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin:1.5rem 0;text-align:left}
-.calc-title{text-align:center;margin-bottom:1.5rem}
-.calc-title h3{font-size:1.15rem;color:var(--text-primary);margin-bottom:.3rem}
+.calc-container{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-2xl);margin:var(--space-xl) 0;text-align:left}
+.calc-title{text-align:center;margin-bottom:var(--space-xl)}
+.calc-title h3{font-size:1.15rem;color:var(--text-primary);margin-bottom:var(--space-xs)}
 .calc-title p{font-size:.82rem;color:var(--text-muted)}
-.calc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-bottom:1.5rem}
-.calc-group{display:flex;flex-direction:column;gap:.4rem}
+.calc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-lg);margin-bottom:var(--space-xl)}
+.calc-group{display:flex;flex-direction:column;gap:var(--space-sm)}
 .calc-group label{font-size:.8rem;color:var(--text-secondary);font-weight:600}
-.calc-group select,.calc-group input[type=range]{appearance:none;-webkit-appearance:none;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:.6rem .9rem;color:var(--text-primary);font-size:.85rem;font-family:inherit;cursor:pointer;outline:none}
+.calc-group select,.calc-group input[type=range]{appearance:none;-webkit-appearance:none;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-md) var(--space-lg);color:var(--text-primary);font-size:.85rem;font-family:inherit;cursor:pointer;outline:none}
 .calc-group select:focus{border-color:var(--accent)}
-.calc-group input[type=range]{padding:.4rem 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--warn));border-radius:2px;border:none}
+.calc-group input[type=range]{padding:var(--space-sm) 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--warn));border-radius:2px;border:none}
 .calc-group input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
 .calc-range-labels{display:flex;justify-content:space-between;font-size:.65rem;color:var(--text-muted)}
-.calc-result{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.calc-result{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl);padding-top:var(--space-xl);border-top:1px solid var(--border)}
 .calc-result-main{text-align:center}
 .calc-result-main .big-emission{font-size:3rem;font-weight:800;font-family:"SF Mono","JetBrains Mono",monospace;line-height:1}
 .calc-result-main .unit{font-size:.9rem;color:var(--text-muted)}
-.calc-result-main .verdict{font-size:.9rem;margin-top:.4rem;font-weight:600}
-.calc-result-compare{display:flex;flex-direction:column;justify-content:center;gap:.6rem}
-.calc-compare-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.calc-result-main .verdict{font-size:.9rem;margin-top:var(--space-sm);font-weight:600}
+.calc-result-compare{display:flex;flex-direction:column;justify-content:center;gap:var(--space-md)}
+.calc-compare-item{display:flex;justify-content:space-between;align-items:center;padding:var(--space-md) 0;border-bottom:1px solid var(--border)}
 .calc-compare-item .label{font-size:.8rem;color:var(--text-secondary)}
 .calc-compare-item .value{font-size:.85rem;font-weight:700}
-.calc-gauge{position:relative;height:6px;background:rgba(255,255,255,.06);border-radius:3px;margin-top:.8rem;overflow:hidden}
+.calc-gauge{position:relative;height:6px;background:rgba(255,255,255,.06);border-radius:3px;margin-top:var(--space-md);overflow:hidden}
 .calc-gauge-fill{height:100%;border-radius:3px;transition:width .5s ease}
 
 /* ===== Breakeven ===== */
-.breakeven-container{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin:1.5rem 0}
-.breakeven-result{display:flex;align-items:center;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.breakeven-container{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-xl);margin:var(--space-xl) 0}
+.breakeven-result{display:flex;align-items:center;gap:var(--space-xl);justify-content:center;flex-wrap:wrap;margin:var(--space-lg) 0}
 .breakeven-mileage{text-align:center}
 .breakeven-mileage .km-num{font-size:2.5rem;font-weight:800;font-family:"SF Mono","JetBrains Mono",monospace;color:var(--accent);line-height:1}
-.breakeven-mileage .km-label{font-size:.78rem;color:var(--text-muted);margin-top:.25rem}
+.breakeven-mileage .km-label{font-size:.78rem;color:var(--text-muted);margin-top:var(--space-xs)}
 .breakeven-bar{flex:1;min-width:180px;max-width:460px}
 .breakeven-bar-track{position:relative;height:32px;background:rgba(255,255,255,.04);border-radius:16px;overflow:hidden}
 .breakeven-bar-fill{height:100%;border-radius:16px;background:linear-gradient(90deg,var(--accent),#69c9a1);transition:width .8s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:.8rem}
@@ -171,29 +174,29 @@ body::before{
 .breakeven-bar-marker span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.65rem;color:var(--danger);white-space:nowrap}
 
 /* ===== Toggle ===== */
-.hero-interact{margin-top:2rem;display:flex;flex-direction:column;align-items:center;gap:.8rem}
-.toggle-row{display:flex;align-items:center;gap:.6rem;background:var(--bg-card);border:1px solid var(--border);border-radius:50px;padding:.3rem}
-.toggle-btn{padding:.55rem 1.3rem;border-radius:50px;border:none;cursor:pointer;font-size:.82rem;font-weight:600;transition:all .3s ease;background:transparent;color:var(--text-muted);font-family:inherit}
+.hero-interact{margin-top:var(--space-xl);display:flex;flex-direction:column;align-items:center;gap:var(--space-md)}
+.toggle-row{display:flex;align-items:center;gap:var(--space-md);background:var(--bg-card);border:1px solid var(--border);border-radius:50px;padding:var(--space-xs)}
+.toggle-btn{padding:var(--space-md) var(--space-xl);border-radius:50px;border:none;cursor:pointer;font-size:.82rem;font-weight:600;transition:all .3s ease;background:transparent;color:var(--text-muted);font-family:inherit}
 .toggle-btn.active{background:var(--accent-muted);color:var(--accent)}
 .toggle-btn:hover:not(.active){color:var(--text-secondary)}
 .toggle-result{text-align:center;transition:all .4s ease}
 .toggle-result .big-num{font-size:2.5rem;font-weight:800;font-family:"SF Mono","JetBrains Mono",monospace;transition:all .4s ease}
-.toggle-result .sub-text{font-size:.82rem;color:var(--text-muted);margin-top:.25rem}
-.toggle-result .vs-text{font-size:.85rem;color:var(--text-secondary);margin:.25rem 0}
+.toggle-result .sub-text{font-size:.82rem;color:var(--text-muted);margin-top:var(--space-xs)}
+.toggle-result .vs-text{font-size:.85rem;color:var(--text-secondary);margin:var(--space-xs) 0}
 
 /* ===== CTA / Footer ===== */
-.cta-section{text-align:center;padding:4rem 2rem}
-.source-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:2.5rem 0 0;font-size:.75rem;color:var(--text-muted);line-height:1.8;text-align:left}
+.cta-section{text-align:center;padding:var(--space-2xl) var(--space-xl)}
+.source-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-xl);margin:var(--space-2xl) 0 0;font-size:.75rem;color:var(--text-muted);line-height:1.8;text-align:left}
 
 /* ===== Scroll Progress ===== */
 .scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:1000;transition:width .1s linear}
 
 /* ===== Side Nav ===== */
-.side-nav{position:fixed;right:1.5rem;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:.7rem}
+.side-nav{position:fixed;right:var(--space-xl);top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:var(--space-md)}
 .side-nav-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);cursor:pointer;transition:all .3s ease;position:relative}
 .side-nav-dot:hover{background:var(--accent);border-color:var(--accent);opacity:.7}
 .side-nav-dot.active{background:var(--accent);border-color:var(--accent);width:10px;height:10px}
-.side-nav-dot .tooltip{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.68rem;color:var(--text-secondary);background:var(--bg);border:1px solid var(--border);padding:.25rem .55rem;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+.side-nav-dot .tooltip{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.68rem;color:var(--text-secondary);background:var(--bg);border:1px solid var(--border);padding:var(--space-xs) var(--space-md);border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
 .side-nav-dot:hover .tooltip{opacity:1}
 
 /* ===== Fade In Animation ===== */
@@ -201,76 +204,78 @@ body::before{
 .fade-in.visible{opacity:1;transform:translateY(0)}
 
 /* ===== Conclusion Layers ===== */
-.conclusion-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin:2rem 0}
-.conclusion-layer{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.8rem;transition:border-color .3s;text-align:left}
+.conclusion-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-lg);margin:var(--space-xl) 0}
+.conclusion-layer{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-xl);transition:border-color .3s;text-align:left}
 .conclusion-layer:hover{border-color:var(--border-hover)}
-.conclusion-layer .layer-icon{font-size:1.8rem;margin-bottom:.6rem}
-.conclusion-layer h3{font-size:1rem;font-weight:700;margin-bottom:.6rem;color:var(--text-primary)}
+.conclusion-layer .layer-icon{font-size:1.8rem;margin-bottom:var(--space-md)}
+.conclusion-layer h3{font-size:1rem;font-weight:700;margin-bottom:var(--space-md);color:var(--text-primary)}
 .conclusion-layer p{font-size:.88rem;color:var(--text-secondary);line-height:1.7}
 
 /* ===== Responsive ===== */
 @media(max-width:1024px){
-  .screen{padding:3rem 1.25rem}
-  .hero-stats{gap:1rem}
-  .hero-stat{padding:1.2rem 1.2rem;min-width:120px}
+  .screen{padding:var(--space-xl) var(--space-lg)}
+  .hero-stats{gap:var(--space-lg)}
+  .hero-stat{padding:var(--space-lg);min-width:120px}
   .hero-stat-num{font-size:1.7rem}
   .chart-container{height:320px}
   .chart-container.tall{height:380px}
   .chart-container.short{height:240px}
-  .side-nav{right:.6rem;gap:.55rem}
+  .side-nav{right:var(--space-sm);gap:var(--space-sm)}
   .side-nav-dot{width:7px;height:7px}
   .side-nav-dot.active{width:9px;height:9px}
 }
-@media(max-width:768px){ .grain-overlay{display:none}
-  .screen{min-height:auto;min-height:100svh;padding:2rem 1rem}
+@media(max-width:768px){ 
+  .grain-overlay{display:none}
+  .screen{min-height:auto;min-height:100svh;padding:var(--space-lg) var(--space-md)}
   .screen-inner{max-width:100%}
   .title-hero{font-size:1.5rem}
   .title-section{font-size:1.2rem}
-  .text-body{font-size:.9rem}
+  .text-body{font-size:.9rem;margin-bottom:var(--space-lg)}
   .hero-subtitle{font-size:.9rem}
   .section-num{font-size:.65rem}
-  .hero-badge{font-size:.7rem;padding:.3rem .9rem}
-  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-  .hero-stat{padding:.9rem .7rem;min-width:0;border-radius:var(--radius)}
+  .hero-badge{font-size:.7rem;padding:var(--space-xs) var(--space-lg)}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+  .hero-stat{padding:var(--space-md);min-width:0;border-radius:var(--radius)}
   .hero-stat-num{font-size:1.3rem}
   .hero-stat-label{font-size:.7rem}
   .side-nav{display:none}
-  .card-row{grid-template-columns:1fr;gap:.7rem}
-  .policy-grid{grid-template-columns:1fr;gap:.7rem}
-  .card{padding:1.2rem}
-  .chart-box{padding:1rem;margin:1rem 0}
+  .card-row{grid-template-columns:1fr;gap:var(--space-md)}
+  .policy-grid{grid-template-columns:1fr;gap:var(--space-md)}
+  .card{padding:var(--space-lg)}
+  .chart-box{padding:var(--space-lg);margin:var(--space-lg) 0}
   .chart-box h3{font-size:.85rem;word-break:break-word}
   .chart-container{height:260px;overflow:hidden}
   .chart-container.tall{height:320px;overflow:hidden}
   .chart-container.short{height:220px;overflow:hidden}
   .chart-source{font-size:.65rem}
-  .highlight-box{padding:1.2rem;margin:1.2rem 0}
+  .highlight-box{padding:var(--space-lg);margin:var(--space-lg) 0}
   .highlight-box h3{font-size:.95rem}
   .highlight-box p{font-size:.85rem}
   .data-table{font-size:.7rem;display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  .data-table th,.data-table td{padding:.45rem .5rem;white-space:nowrap}
-  .hero-interact{margin-top:1.5rem}
-  .toggle-row{flex-direction:column;width:100%;border-radius:var(--radius-lg);padding:.25rem;gap:.15rem}
-  .toggle-btn{width:100%;padding:.45rem .9rem;font-size:.75rem;text-align:center}
+  .data-table th,.data-table td{padding:var(--space-xs) var(--space-sm);white-space:nowrap}
+  .hero-interact{margin-top:var(--space-xl)}
+  .toggle-row{flex-direction:column;width:100%;border-radius:var(--radius-lg);padding:var(--space-xs);gap:var(--space-xs)}
+  .toggle-btn{width:100%;padding:var(--space-md) var(--space-lg);font-size:.75rem;text-align:center}
   .toggle-result .big-num{font-size:2rem}
-  .calc-container{padding:1.2rem}
-  .calc-result{grid-template-columns:1fr;gap:1rem}
+  .calc-container{padding:var(--space-lg)}
+  .calc-result{grid-template-columns:1fr;gap:var(--space-lg)}
   .calc-result-main .big-emission{font-size:2.2rem}
   .calc-row{grid-template-columns:1fr}
-  .calc-group select{font-size:16px;padding:.5rem .7rem}
-  .breakeven-container{padding:1rem}
-  .breakeven-result{flex-direction:column;gap:.8rem}
+  .calc-group select{font-size:16px;padding:var(--space-sm) var(--space-md)}
+  .breakeven-container{padding:var(--space-lg)}
+  .breakeven-result{flex-direction:column;gap:var(--space-md)}
   .breakeven-mileage .km-num{font-size:2rem}
-  .conclusion-layers{grid-template-columns:1fr}
-  .cta-section{padding:2rem 1rem}
-  .source-box{padding:1rem;font-size:.7rem}
-  .quote-block{padding:.9rem 1rem}
+  .conclusion-layers{grid-template-columns:1fr;gap:var(--space-md)}
+  .conclusion-layer{padding:var(--space-lg)}
+  .cta-section{padding:var(--space-xl) var(--space-md)}
+  .source-box{padding:var(--space-lg);font-size:.7rem}
+  .quote-block{padding:var(--space-md) var(--space-lg)}
   .quote-block p{font-size:.78rem}
 }
 @media(max-width:400px){
-  .screen{padding:1.5rem .7rem}
-  .hero-stats{gap:.35rem}
-  .hero-stat{padding:.7rem .5rem}
+  .screen{padding:var(--space-lg) var(--space-sm)}
+  .hero-stats{gap:var(--space-xs)}
+  .hero-stat{padding:var(--space-md) var(--space-sm)}
   .hero-stat-num{font-size:1.1rem}
   .chart-container{height:220px;overflow:hidden}
   .chart-container.tall{height:280px;overflow:hidden}
@@ -337,10 +342,10 @@ body::before{
     <div class="section-divider"></div>
     <span class="section-num">Part 01</span>
     <h2 class="title-section">一块绿牌，为什么会出现两本碳账？</h2>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       2016年，公安部启用新能源汽车专用号牌——<span class="text-accent">绿牌</span>。政策的初衷明确：用路权优惠、税费减免、上牌便利三大激励，推动汽车产业向低碳转型。纯电动、插电混动、增程式——凡是具备电动行驶能力的车型，都被纳入绿牌体系。
     </p>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       然而，当我们将目光从"能不能用电"转向"实际用多少电"，一个核心问题浮现：<span class="text-warn">同一块绿牌下的不同技术路线，在实际道路上的碳排放可能相差数倍</span>。一辆长期不充电的增程式绿牌车，其碳排放甚至高于被限行的蓝牌混合动力车。
     </p>
     <div class="highlight-box">
@@ -351,17 +356,17 @@ body::before{
 </section>
 
 <!-- ====== S3: 政策红利 ====== -->
-<section class="screen" id="s3">
+<section class="screen reduce-top-padding" id="s3">
   <div class="screen-inner">
     <div class="section-divider"></div>
     <span class="section-num">Part 02</span>
     <h2 class="title-section">政策红利：绿牌到底奖励了什么？</h2>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       绿牌政策并非单一政策，而是由<strong>国家层面</strong>的税费优惠与<strong>地方层面</strong>的路权、上牌政策叠加而成。两个层级的政策逻辑一致：通过激励"带电行驶"来推动减排——但各城市在执行细节上存在显著差异。
     </p>
     <div class="card-row">
       <div class="card"><div class="card-icon">💰</div><h3>国家层面：税费减免</h3><p>2026–2027年新能源车<strong>购置税减半征收</strong>，单车最高减免1.5万元。纯电动、插混、增程车型<strong>统一享受</strong>，不作区分。</p><div style="margin-top:.7rem"><span class="tag tag-green">购置税减半</span><span class="tag tag-yellow">最高省1.5万</span></div></div>
-      <div class="card"><div class="card-icon">🚦</div><h3>地方层面：路权优先</h3><p>绝大多数城市绿牌车不受尾号限行。但<strong>各城市对插混/增程的态度已出现分化</strong>：北京将插混按燃油车管理，上海自2025年起停止向插混发放免费绿牌。</p><div style="margin-top:.7rem"><span class="tag tag-green">不限行</span><span class="tag tag-red">部分城市收紧</span></div></div>
+      <div class="card"><div class="card-icon">🚦</div><h3>地方层面：路权优先</h3><p>绝大多数城市绿牌车不受尾号限行。但<strong>各城市对插混/增程的态度已出现分化</strong>：北京将插混按燃油车管理，上海自2023年1月1日起停止向插混发放免费绿牌。</p><div style="margin-top:.7rem"><span class="tag tag-green">不限行</span><span class="tag tag-red">部分城市收紧</span></div></div>
       <div class="card"><div class="card-icon">📋</div><h3>地方层面：上牌便利</h3><p>在限牌城市，绿牌车辆不受摇号、竞价限制，直接申领。这对北上广深等"一牌难求"的城市是重要的政策吸引力。</p><div style="margin-top:.7rem"><span class="tag tag-green">免摇号</span><span class="tag tag-green">直接申领</span></div></div>
     </div>
     <div class="chart-box">
@@ -378,7 +383,7 @@ body::before{
     <div class="section-divider"></div>
     <span class="section-num">Part 03</span>
     <h2 class="title-section">绿牌内部并不相同：纯电、插混、增程的差异</h2>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       绿牌并非铁板一块。截至2025年底，全国<span class="text-accent">4,397万辆</span>新能源汽车中，纯电动汽车（BEV）3,022万辆，占68.74%；插混+增程式（PHEV/EREV）1,375万辆，占31.26%。<strong>每3辆绿牌车中，就有近1辆背着一个油箱</strong>——这个油箱是否被使用，取决于车主的充电条件。
     </p>
 
@@ -420,7 +425,7 @@ body::before{
     <div class="section-divider"></div>
     <span class="section-num">Part 04</span>
     <h2 class="title-section">关键变量不是"有没有绿牌"，而是"有没有充电"</h2>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       插混和增程车的环保效益，高度取决于一个变量——<strong>纯电行驶里程占比（UF值）</strong>。官方测算模型中，UF值被设定为65%–85%，假设车主大部分时间都在用电行驶。但实际数据显示，这一假设与真实世界存在显著差距。
     </p>
 
@@ -433,7 +438,7 @@ body::before{
     <div class="card-row">
       <div class="card"><div class="card-icon">🔌</div><h3>周充电少于1次</h3><div class="num amber">32<span style="font-size:.7rem">%</span></div><p>近三分之一插混/增程车主每周充电不足1次，实际以烧油为主</p></div>
       <div class="card"><div class="card-icon">⛽</div><h3>月充电少于1次</h3><div class="num warn">18<span style="font-size:.7rem">%</span></div><p>接近五分之一车主几乎不充电，长期处于亏电行驶状态</p></div>
-      <div class="card"><div class="card-icon">🏠</div><h3>无私家充电桩</h3><div class="num warn">45<span style="font-size:.7rem">%</span></div><p>近一半绿牌车主没有私人充电桩，完全依赖公共充电设施</p></div>
+      <div class="card"><div class="card-icon">🏠</div><h3>无私家充电桩</h3><div class="num warn">45<span style="font-size:.7rem">%</span></div><p>近半数受访车主缺少私人家充条件</p></div>
     </div>
 
     <div class="chart-box">
@@ -442,13 +447,13 @@ body::before{
       <p class="chart-source">数据来源：新能源汽车国家大数据联盟；懂车帝、汽车之家车主调研数据（2025–2026）</p>
     </div>
 
-    <p class="text-body" style="margin-top:1.5rem">
-      有私人充电桩的车主，纯电行驶里程占比可达60%–75%，确实在"绿色行驶"。但<strong>没有私桩的车主，纯电占比降至约28%</strong>——他们日常行驶的实质更接近于一辆燃油车。而恰恰是这45%无私桩的车主，构成了绿牌大军近半壁江山。
+    <p class="text-body" style="text-align: justify; text-indent: 2em; margin-top:1.5rem">
+      有私人充电桩的车主，纯电行驶里程占比可达60%–75%，确实在"绿色行驶"。但<strong>没有私桩的车主，纯电占比降至约28%</strong>——他们日常行驶的实质更接近于一辆燃油车。缺少私人充电条件，可能降低部分车主的日常充电便利性和纯电行驶比例。
     </p>
 
     <div class="section-divider" style="margin-top:2.5rem"></div>
-    <h2 class="title-section">为什么一半绿牌车"充不上电"？</h2>
-    <p class="text-body">
+    <h2 class="title-section">为什么近半数车主缺少家充条件？</h2>
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       全国<strong>16万个</strong>2000年前建成的老旧小区中，固定车位配建率约28%，私桩安装率约9%。没有固定车位，就无法安装私人充电桩——这是最根本的物理约束。
     </p>
 
@@ -490,7 +495,7 @@ body::before{
     <span class="section-num">Part 05</span>
     <h2 class="title-section">碳排核算：模型、参数与场景对比</h2>
 
-    <p class="text-body" style="margin-bottom:1rem">
+    <p class="text-body" style="text-align: justify; text-indent: 2em; margin-bottom:1rem">
       插混/增程车辆的碳排放由两部分组成：
     </p>
     <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin:1rem 0 2rem;text-align:center">
@@ -503,7 +508,7 @@ body::before{
     </div>
     <p class="chart-source">公式参考：生态环境部《企业温室气体排放核算方法与报告指南》；国际清洁交通委员会（ICCT）2024报告</p>
 
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       将不同车型、不同充电习惯、不同地域电网的数据代入上述公式，结果揭示了一个值得关注的现象：<span class="text-warn">一辆长期不充电的增程式绿牌车，其实际碳排放不仅远高于纯电动车，也高于部分被限行的蓝牌混合动力车</span>。
     </p>
 
@@ -521,7 +526,7 @@ body::before{
 
     <div class="section-divider" style="margin-top:2.5rem"></div>
     <h2 class="title-section">地域差异：电网清洁度决定绿牌的"绿色含量"</h2>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       即使插混车主坚持充电，车辆是否"绿色"还取决于一个关键变量——<strong>电从哪来</strong>。中国各区域电网的碳排放因子差异显著：从西南水电区域的0.5909 kgCO₂/kWh，到东北煤电区域的1.0368 kgCO₂/kWh，相差近一倍。
     </p>
 
@@ -561,7 +566,7 @@ body::before{
     <div class="section-divider"></div>
     <span class="section-num">Interactive</span>
     <h2 class="title-section">计算你的绿牌车碳排放</h2>
-    <p class="text-body">选择城市、车型和充电频率，估算你的绿牌车实际碳排放——<span class="text-warn">比蓝牌混动更环保，还是更糟糕？</span></p>
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">选择城市、车型和充电频率，估算你的绿牌车实际碳排放——<span class="text-warn">比蓝牌混动更环保，还是更糟糕？</span></p>
 
     <div class="calc-container" id="calcBox">
       <div class="calc-row">
@@ -636,7 +641,7 @@ body::before{
     <div class="section-divider"></div>
     <span class="section-num">Part 06</span>
     <h2 class="title-section">路权与碳排的错配：不限行的车，排放反而更高</h2>
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       绿牌政策的内在逻辑是：低碳排放 → 给予路权优惠。但当我们将实际碳排放与路权待遇放在一起比较时，出现了一个值得关注的错配。
     </p>
 
@@ -666,7 +671,7 @@ body::before{
     <span class="section-num" style="display:block;text-align:center">Conclusion</span>
     <h2 class="title-section" style="text-align:center">结论与建议：绿牌政策如何更精细化？</h2>
 
-    <p class="text-body">
+    <p class="text-body" style="text-align: justify; text-indent: 2em;">
       绿牌政策的初衷——鼓励低碳减排——方向正确。但当三类完全不同的技术路线被纳入同一绿牌体系，当"能用电行驶"和"实际用电行驶"被等量齐观，政策的精准性就值得审视。以下从三个层面提出思考。
     </p>
 
@@ -684,24 +689,29 @@ body::before{
       <div class="conclusion-layer">
         <div class="layer-icon">📋</div>
         <h3>对政策优化：从"按技术类型激励"到"按实际减排效果激励"</h3>
-        <p>未来的绿牌政策可以逐步从"是否带电"的二元标准，转向更精细化的管理。例如：区分纯电、插混、增程的绿牌权益；将充电行为数据（如UF值）纳入评估；结合城市电网碳排放水平和充电基础设施条件进行差异化施策。同时，加快老旧小区充电桩建设、降低私桩安装门槛，是从根本上减少"有绿牌不充电"现象的关键。</p>
+        <p>未来的绿牌政策可以逐步从"是否带电"的二元标准，转向更精细化的管理。在具备数据条件的地区，可结合车型能效标准、区域充电条件以及匿名化、汇总化的用能数据开展政策评估，并探索通过充电优惠、停车便利等方式，对纯电使用比例较高的车辆给予正向激励。同时，加快老旧小区充电桩建设、降低私桩安装门槛，是从根本上减少"有绿牌不充电"现象的关键。</p>
       </div>
     </div>
 
     <div class="source-box" style="text-align:left;max-width:720px;margin:3rem auto 0">
-      <strong style="color:var(--text-secondary)">综合数据来源</strong><br>
+      <strong style="color:var(--text-secondary)">一、官方统计及政策文件</strong><br>
       公安部交管局《全国机动车及新能源汽车保有量（截至2025年底）》<br>
-      中国充电联盟（EVCIPA）《2025年12月全国电动汽车充电基础设施信息》<br>
       国家能源局《2026年4月全国电动汽车充电基础设施信息》<br>
       生态环境部、国家气候战略中心《全国及区域电网排放因子》<br>
+      住建部《2025年老旧小区改造报告》<br>
+      <br>
+      <strong style="color:var(--text-secondary)">二、研究与行业报告</strong><br>
+      中国充电联盟（EVCIPA）《2025年12月全国电动汽车充电基础设施信息》<br>
       中国汽车产业链碳公示平台 各车型碳排放数据<br>
       新能源汽车国家大数据联盟 插混/增程车辆用车行为数据<br>
       清华大学汽车产业与技术研究院 全生命周期碳排放研究<br>
       国际清洁交通委员会（ICCT）2024报告<br>
-      住建部《2025年老旧小区改造报告》<br>
       Transport & Environment（T&E）2023年度报告<br>
       理想汽车年度用车报告、比亚迪新能源白皮书<br>
-      懂车帝、汽车之家、知乎等平台公开评论/口碑采集<br>
+      <br>
+      <strong style="color:var(--text-secondary)">三、平台调查及案例材料</strong><br>
+      懂车帝、汽车之家车主调研数据<br>
+      知乎等平台公开评论/口碑采集<br>
       <br>
       <span style="color:rgba(224,219,210,.25)">数据采集日期：2026年6月 | 本页面所有数据均来自公开可查的官方统计、学术研究和企业报告。各图表下方标注了对应的具体来源。</span>
     </div>
@@ -895,8 +905,8 @@ var COLORS = {
 (function(){
   var dom=document.getElementById('chart-grid-factor');
   var chart=echarts.init(dom);
-  var regions=['东北','华北','西北','华中','南方','华东','西南','全国均值'];
-  var factors=[1.0368,0.9531,0.899,0.8597,0.7906,0.7782,0.5909,0.5777];
+  var regions=['东北','华北','西北','华中','南方','华东','西南'];
+  var factors=[1.0368,0.9531,0.899,0.8597,0.7906,0.7782,0.5909];
   var colors_grid=factors.map(function(v){if(v>=1.0)return '#d4736a';if(v>=0.85)return '#d49341';if(v>=0.75)return '#d4a853';if(v>=0.65)return '#69c9a1';return '#4caf93';});
   chart.setOption({
     tooltip:{trigger:'axis',formatter:function(p){return '<b>'+p[0].name+'电网</b><br/>排放因子: <b>'+p[0].value+' kgCO₂/kWh</b>';}},
